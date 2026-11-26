@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS public.leave_applications (
     from_date DATE NOT NULL,
     to_date DATE NOT NULL,
     reason TEXT NOT NULL,
+    document_url TEXT,
     status TEXT NOT NULL DEFAULT 'Pending',
     created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
 );

@@ -235,6 +235,7 @@
                             <th>From</th>
                             <th>To</th>
                             <th>Reason</th>
+                            <th>Attachment</th>
                             <th>Status</th>
                         </tr>
                     </thead>
@@ -314,6 +315,7 @@
                             fromDate: app.from_date,
                             toDate: app.to_date,
                             reason: app.reason,
+                            documentUrl: app.document_url || null,
                             status: app.status || "Pending"
                         }));
                     }
@@ -336,6 +338,7 @@
                             fromDate: app.fromDate,
                             toDate: app.toDate,
                             reason: app.reason,
+                            documentUrl: (app.document && app.document.data) || app.document_url || null,
                             status: app.status || "Pending"
                         });
                     });
@@ -359,6 +362,10 @@
                 if (statusLower === "approved") badgeClass = "status-approved";
                 if (statusLower === "rejected") badgeClass = "status-rejected";
 
+                const docLink = app.documentUrl
+                    ? `<a href="${app.documentUrl}" target="_blank" style="color: #287da5; font-weight: bold; text-decoration: underline;">📎 View</a>`
+                    : `<span style="color: #94a3b8;">None</span>`;
+
                 resultTbody.innerHTML += `
                     <tr>
                         <td><b>${app.id}</b></td>
@@ -368,6 +375,7 @@
                         <td>${app.fromDate}</td>
                         <td>${app.toDate}</td>
                         <td>${app.reason}</td>
+                        <td>${docLink}</td>
                         <td><span class="status-badge ${badgeClass}">${app.status}</span></td>
                     </tr>
                 `;

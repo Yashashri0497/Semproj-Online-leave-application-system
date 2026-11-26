@@ -343,6 +343,7 @@
                         <th>From</th>
                         <th>To</th>
                         <th>Reason</th>
+                        <th>Attachment</th>
                         <th>Status</th>
                         <th>Action</th>
                     </tr>
@@ -411,6 +412,8 @@
                         from_date: a.fromDate,
                         to_date: a.toDate,
                         reason: a.reason,
+                        document: a.document,
+                        document_url: a.document_url || (a.document && a.document.data) || null,
                         status: a.status || "Pending",
                         isLocal: true,
                         localIndex: idx
@@ -465,6 +468,11 @@
                     `;
                 }
 
+                const docUrl = app.document_url || (app.document && app.document.data) || null;
+                const docLink = docUrl
+                    ? `<a href="${docUrl}" target="_blank" style="color: #2563eb; font-weight: bold; text-decoration: underline;">📎 View</a>`
+                    : `<span style="color: #94a3b8;">None</span>`;
+
                 table.innerHTML += `
                     <tr>
                         <td><b>${displayId}</b></td>
@@ -475,6 +483,7 @@
                         <td>${app.from_date || "N/A"}</td>
                         <td>${app.to_date || "N/A"}</td>
                         <td title="${app.reason || ''}">${(app.reason || "").substring(0, 30)}${(app.reason || "").length > 30 ? "..." : ""}</td>
+                        <td>${docLink}</td>
                         <td><span class="status status-${statusClass}">${statusStr}</span></td>
                         <td>${actionHtml}</td>
                     </tr>
