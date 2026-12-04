@@ -12,14 +12,14 @@
         }
 
         body {
-            background: #f4f6f9;
+            background: #F7F3E9;
             margin: 0;
-            color: #333;
+            color: #333333;
         }
 
         /* Header */
         header {
-            background-color: #6bb6d9;
+            background-color: #879477;
             color: white;
             text-align: center;
             padding: 20px;
@@ -37,7 +37,7 @@
 
         /* Navigation */
         nav {
-            background-color: white;
+            background-color: #F1EBDD;
             text-align: center;
             padding: 12px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
@@ -45,13 +45,13 @@
 
         nav a {
             text-decoration: none;
-            color: #287da5;
+            color: #424B3A;
             font-weight: bold;
             margin: 0 12px;
         }
 
         nav a:hover {
-            color: #155d7d;
+            color: #68785A;
         }
 
         .container {
@@ -61,10 +61,10 @@
         }
 
         .box {
-            background: white;
+            background: #FFFDF7;
             padding: 25px;
             border-radius: 10px;
-            box-shadow: 0 3px 10px #ddd;
+            box-shadow: 0 3px 10px #D8D5C8;
             margin-bottom: 25px;
         }
 
@@ -81,19 +81,20 @@
             padding: 11px;
             width: 300px;
             max-width: 100%;
-            border: 1px solid #cbd5e1;
+            background: #FFFFFF;
+            border: 1px solid #D8D5C8;
             border-radius: 6px;
             outline: none;
             font-size: 15px;
         }
 
         input:focus {
-            border-color: #6bb6d9;
+            border-color: #788768;
         }
 
         button {
             padding: 11px 24px;
-            background: #6bb6d9;
+            background: #788768;
             color: white;
             border: none;
             border-radius: 6px;
@@ -103,7 +104,7 @@
         }
 
         button:hover {
-            background: #4d9fc5;
+            background: #68785A;
         }
 
         button:disabled {
@@ -123,13 +124,13 @@
 
         th, td {
             padding: 12px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #D8D5C8;
             text-align: center;
             font-size: 14px;
         }
 
         th {
-            background: #1e293b;
+            background: #879477;
             color: white;
         }
 
@@ -165,7 +166,7 @@
         }
 
         footer {
-            background-color: #4d9fc5;
+            background-color: #879477;
             color: white;
             text-align: center;
             padding: 15px;
@@ -211,7 +212,7 @@
     <div class="container">
         <!-- SEARCH BOX -->
         <div class="box">
-            <h2 align="center" style="color: #287da5;">Track Leave Application</h2>
+            <h2 align="center" style="color: #424B3A;">Track Leave Application</h2>
             <form id="statusForm" onsubmit="searchStatus(event)">
                 <div class="search-row">
                     <input type="text" id="prn" inputmode="numeric" pattern="[0-9]{9}" maxlength="9" placeholder="Enter 9-digit PRN (e.g. 123456789)" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 9)" required title="PRN must be a 9-digit number">
@@ -223,7 +224,7 @@
 
         <!-- RESULT -->
         <div class="box" id="resultBox" style="display:none;">
-            <h3 align="center" style="color: #287da5; margin-bottom: 15px;">Your Leave Applications</h3>
+            <h3 align="center" style="color: #424B3A; margin-bottom: 15px;">Your Leave Applications</h3>
             <div class="table-responsive">
                 <table>
                     <thead>
@@ -269,7 +270,7 @@
                 if (prnParam) {
                     prnInput.value = prnParam;
                 }
-                message.innerHTML = `🔒 Please <a href="student_login.html" style="color: #287da5; text-decoration: underline;">login with your PRN</a> to view your leave applications.`;
+                message.innerHTML = `🔒 Please <a href="student_login.html" style="color: #424B3A; text-decoration: underline;">login with your PRN</a> to view your leave applications.`;
                 message.style.color = "#b45309";
             }
         });
@@ -289,7 +290,7 @@
 
             if (!student || !student.prn) {
                 resultBox.style.display = "none";
-                message.innerHTML = `🔒 Please <a href="student_login.html" style="color: #287da5; text-decoration: underline;">login as a student</a> to view your own leave applications.`;
+                message.innerHTML = `🔒 Please <a href="student_login.html" style="color: #424B3A; text-decoration: underline;">login as a student</a> to view your own leave applications.`;
                 message.style.color = "#dc2626";
                 return;
             }
@@ -323,7 +324,7 @@
                     if (!rpcError && rpcData) {
                         if (!rpcData.success) {
                             clearSessionStudent();
-                            message.innerHTML = `🔒 ${escapeHtml(rpcData.error || "Session expired.")} <a href="student_login.html" style="color: #287da5; text-decoration: underline;">Login again</a>`;
+                            message.innerHTML = `🔒 ${escapeHtml(rpcData.error || "Session expired.")} <a href="student_login.html" style="color: #424B3A; text-decoration: underline;">Login again</a>`;
                             message.style.color = "#dc2626";
                             return;
                         }
@@ -378,7 +379,7 @@
 
                     const safeHref = getSafeDocumentHref(app.documentUrl);
                     const docLink = safeHref
-                        ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" style="color: #287da5; font-weight: bold; text-decoration: underline;">📎 View</a>`
+                        ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" style="color: #424B3A; font-weight: bold; text-decoration: underline;">📎 View</a>`
                         : `<span style="color: #94a3b8;">None</span>`;
 
                     resultTbody.innerHTML += `

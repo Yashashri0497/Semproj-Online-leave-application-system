@@ -14,7 +14,8 @@
         }
 
         body {
-            background: #f4f6f9;
+            background: #F7F3E9;
+            color: #333333;
         }
 
         /* SIDEBAR */
@@ -22,7 +23,7 @@
             position: fixed;
             width: 240px;
             height: 100vh;
-            background: #4a9dd1;
+            background: #879477;
             padding: 25px 15px;
             color: white;
             z-index: 100;
@@ -38,7 +39,7 @@
             display: block;
             padding: 12px 16px;
             margin: 7px 0;
-            color: #cbd5e1;
+            color: #F7F3E9;
             text-decoration: none;
             border-radius: 7px;
             font-size: 15px;
@@ -46,12 +47,12 @@
         }
 
         .sidebar a:hover {
-            background: #334155;
+            background: #68785A;
             color: white;
         }
 
         .sidebar .active {
-            background: #2563eb;
+            background: #424B3A;
             color: white;
             font-weight: bold;
         }
@@ -73,7 +74,7 @@
         }
 
         .topbar {
-            background: white;
+            background: #FFFDF7;
             padding: 20px 25px;
             border-radius: 10px;
             display: flex;
@@ -85,7 +86,7 @@
 
         .topbar h1 {
             font-size: 24px;
-            color: #1e293b;
+            color: #424B3A;
         }
 
         .topbar-actions {
@@ -96,7 +97,7 @@
 
         .btn-refresh {
             padding: 8px 15px;
-            background: #2563eb;
+            background: #788768;
             color: white;
             border: none;
             border-radius: 6px;
@@ -106,7 +107,7 @@
         }
 
         .btn-refresh:hover {
-            background: #1d4ed8;
+            background: #68785A;
         }
 
         /* CARDS */
@@ -118,14 +119,14 @@
         }
 
         .card {
-            background: white;
+            background: #FFFDF7;
             padding: 22px;
             border-radius: 10px;
-            box-shadow: 0 2px 8px #ddd;
+            box-shadow: 0 2px 8px #D8D5C8;
         }
 
         .card h3 {
-            color: #64748b;
+            color: #424B3A;
             font-size: 14px;
             margin-bottom: 10px;
             text-transform: uppercase;
@@ -135,7 +136,7 @@
         .card p {
             font-size: 32px;
             font-weight: bold;
-            color: #2563eb;
+            color: #788768;
         }
 
         .card.card-pending p {
@@ -148,10 +149,10 @@
 
         /* TABLE */
         .table-box {
-            background: white;
+            background: #FFFDF7;
             padding: 25px;
             border-radius: 10px;
-            box-shadow: 0 2px 8px #ddd;
+            box-shadow: 0 2px 8px #D8D5C8;
             overflow-x: auto;
         }
 
@@ -164,7 +165,7 @@
 
         .table-header-row h2 {
             font-size: 20px;
-            color: #1e293b;
+            color: #424B3A;
         }
 
         table {
@@ -174,13 +175,13 @@
 
         th, td {
             padding: 12px 10px;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #D8D5C8;
             text-align: center;
             font-size: 14px;
         }
 
         th {
-            background: #1e293b;
+            background: #879477;
             color: white;
         }
 
@@ -502,7 +503,7 @@
                 const shortReason = fullReason.substring(0, 30) + (fullReason.length > 30 ? "..." : "");
                 const safeHref = getSafeDocumentHref(app.document_url);
                 const docLink = safeHref
-                    ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" style="color: #2563eb; font-weight: bold; text-decoration: underline;">📎 View</a>`
+                    ? `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" style="color: #424B3A; font-weight: bold; text-decoration: underline;">📎 View</a>`
                     : `<span style="color: #94a3b8;">None</span>`;
 
                 table.innerHTML += `

@@ -13,13 +13,13 @@
 
         body {
             margin: 0;
-            background-color: #f2faff;
-            color: #333;
+            background-color: #F7F3E9;
+            color: #333333;
         }
 
         /* Header */
         .header {
-            background-color: #6bb6d9;
+            background-color: #879477;
             color: white;
             text-align: center;
             padding: 20px;
@@ -37,7 +37,7 @@
 
         /* Navigation */
         nav {
-            background-color: white;
+            background-color: #F1EBDD;
             text-align: center;
             padding: 12px;
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
@@ -45,13 +45,13 @@
 
         nav a {
             text-decoration: none;
-            color: #287da5;
+            color: #424B3A;
             font-weight: bold;
             margin: 0 12px;
         }
 
         nav a:hover {
-            color: #155d7d;
+            color: #68785A;
         }
 
         /* Main Form */
@@ -62,7 +62,7 @@
         }
 
         .form-box {
-            background-color: white;
+            background-color: #FFFDF7;
             padding: 30px;
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
@@ -70,7 +70,7 @@
 
         .form-box h2 {
             text-align: center;
-            color: #287da5;
+            color: #424B3A;
             margin-bottom: 25px;
         }
 
@@ -96,16 +96,16 @@
         textarea {
             width: 100%;
             padding: 10px;
-            border: 1px solid #b7dbea;
+            border: 1px solid #D8D5C8;
             border-radius: 5px;
             outline: none;
-            background-color: white;
+            background-color: #FFFFFF;
             font-size: 14px;
         }
 
         input[type="file"] {
-            border: 1px dashed #b7dbea;
-            background-color: #fafcfe;
+            border: 1px dashed #D8D5C8;
+            background-color: #FFFFFF;
             cursor: pointer;
         }
 
@@ -114,7 +114,7 @@
         input[type="file"]:focus,
         select:focus,
         textarea:focus {
-            border-color: #6bb6d9;
+            border-color: #788768;
         }
 
         textarea {
@@ -134,12 +134,12 @@
         }
 
         .btn-submit {
-            background-color: #6bb6d9;
+            background-color: #788768;
             color: white;
         }
 
         .btn-submit:hover {
-            background-color: #4d9fc5;
+            background-color: #68785A;
         }
 
         .btn-submit:disabled {
@@ -148,12 +148,12 @@
         }
 
         .btn-reset {
-            background-color: #e0e0e0;
-            color: #333;
+            background-color: #F1EBDD;
+            color: #333333;
         }
 
         .btn-reset:hover {
-            background-color: #cccccc;
+            background-color: #D8D5C8;
         }
 
         .status-alert {
@@ -184,19 +184,19 @@
         }
 
         .links a {
-            color: #287da5;
+            color: #424B3A;
             text-decoration: none;
             font-weight: bold;
             margin: 0 8px;
         }
 
         .links a:hover {
-            color: #155d7d;
+            color: #68785A;
         }
 
         /* Footer */
         footer {
-            background-color: #4d9fc5;
+            background-color: #879477;
             color: white;
             text-align: center;
             padding: 15px;
@@ -354,8 +354,8 @@
                         <td>Upload Document / Image</td>
                         <td>
                             <input type="file" id="documentFile" accept="image/*,.pdf,.doc,.docx" onchange="handleFileSelect(event)">
-                            <div id="filePreview" style="margin-top: 8px; font-size: 13px; color: #287da5; display: none;"></div>
-                            <small style="color: #64748b; font-size: 12px; display: block; margin-top: 4px;">Optional: Attach medical certificate, letter, or prescription (JPG, PNG, PDF, DOC. Max 5MB).</small>
+                            <div id="filePreview" style="margin-top: 8px; font-size: 13px; color: #424B3A; display: none;"></div>
+                            <small style="color: #666666; font-size: 12px; display: block; margin-top: 4px;">Optional: Attach medical certificate, letter, or prescription (JPG, PNG, PDF, DOC. Max 5MB).</small>
                         </td>
                     </tr>
 
@@ -413,7 +413,7 @@
                     reader.onload = function(e) {
                         preview.innerHTML = `
                             <div style="display: flex; align-items: center; gap: 10px; margin-top: 4px;">
-                                <img src="${e.target.result}" alt="Preview" style="max-height: 50px; max-width: 80px; border-radius: 4px; border: 1px solid #b7dbea;">
+                                <img src="${e.target.result}" alt="Preview" style="max-height: 50px; max-width: 80px; border-radius: 4px; border: 1px solid #D8D5C8;">
                                 <span>🖼️ <b>${safeFileName}</b> (${sizeKB} KB)</span>
                             </div>
                         `;
